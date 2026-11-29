@@ -102,7 +102,7 @@
         },
         "target_status": "CRIMINAL",
         "count": 2,
-        "text": "Tia, Fay, Yui have exactly 2 criminals."
+        "text": "2 criminals among Tia, Fay, and Yui."
       }
     },
     {
@@ -153,7 +153,7 @@
         },
         "target_status": "CRIMINAL",
         "count": 0,
-        "text": "Quin, Kai have exactly 0 criminals."
+        "text": "0 criminals among Quin and Kai."
       }
     },
     {
@@ -260,7 +260,7 @@
         },
         "target_status": "INNOCENT",
         "count": 2,
-        "text": "Ray, Tia have exactly 2 innocents."
+        "text": "2 innocents among Ray and Tia."
       }
     },
     {
@@ -306,7 +306,7 @@
         },
         "target_status": "INNOCENT",
         "count": 2,
-        "text": "Jay, Ian have exactly 2 innocents."
+        "text": "2 innocents among Jay and Ian."
       }
     },
     {
@@ -379,7 +379,7 @@
         },
         "target_status": "CRIMINAL",
         "count": 1,
-        "text": "Gus, Ben, Uma have exactly 1 criminal."
+        "text": "1 criminal among Gus, Ben, and Uma."
       }
     },
     {
@@ -573,7 +573,7 @@
         },
         "target_status": "INNOCENT",
         "count": 1,
-        "text": "Sam, Ola have exactly 1 innocent."
+        "text": "1 innocent among Sam and Ola."
       }
     }
   ],
