@@ -58,7 +58,7 @@
         },
         "target_status": "INNOCENT",
         "count": 1,
-        "text": "Gus, Hugo, Finn have exactly 1 innocent."
+        "text": "1 innocent among Gus, Hugo, and Finn."
       }
     },
     {
@@ -86,7 +86,7 @@
         },
         "target_status": "INNOCENT",
         "count": 2,
-        "text": "Sam, Ian have exactly 2 innocents."
+        "text": "2 innocents among Sam and Ian."
       }
     },
     {
@@ -237,7 +237,7 @@
         },
         "target_status": "INNOCENT",
         "count": 1,
-        "text": "Fay, Xan, Dan: odd number of innocents."
+        "text": "Odd number of innocents among Fay, Xan, and Dan."
       }
     },
     {
@@ -343,7 +343,7 @@
         },
         "target_status": "CRIMINAL",
         "count": 0,
-        "text": "Gus, Uma have exactly 0 criminals."
+        "text": "0 criminals among Gus and Uma."
       }
     },
     {
@@ -375,7 +375,7 @@
         },
         "target_status": "CRIMINAL",
         "count": 0,
-        "text": "Sam, Kai, Xan have exactly 0 criminals."
+        "text": "0 criminals among Sam, Kai, and Xan."
       }
     },
     {
@@ -403,7 +403,7 @@
         },
         "target_status": "CRIMINAL",
         "count": 0,
-        "text": "Dan, Wes: even number of criminals."
+        "text": "Even number of criminals among Dan and Wes."
       }
     },
     {

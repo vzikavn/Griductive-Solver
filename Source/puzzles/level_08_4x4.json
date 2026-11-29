@@ -191,7 +191,7 @@
         },
         "target_status": "INNOCENT",
         "count": 2,
-        "text": "Hugo, Vic, Dan have exactly 2 innocents."
+        "text": "2 innocents among Hugo, Vic, and Dan."
       }
     },
     {
@@ -341,7 +341,7 @@
         },
         "target_status": "CRIMINAL",
         "count": 0,
-        "text": "Ned, Jon, Dan have exactly 0 criminals."
+        "text": "0 criminals among Ned, Jon, and Dan."
       }
     },
     {

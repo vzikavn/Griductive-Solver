@@ -177,7 +177,7 @@
         },
         "target_status": "CRIMINAL",
         "count": 0,
-        "text": "Zed, Gus, Dev have exactly 0 criminals."
+        "text": "0 criminals among Zed, Gus, and Dev."
       }
     },
     {
@@ -279,7 +279,7 @@
         },
         "target_status": "INNOCENT",
         "count": 0,
-        "text": "Rest of column C has at most 0 innocents."
+        "text": "Rest of column C has 0 innocents."
       }
     },
     {
@@ -330,7 +330,7 @@
         },
         "target_status": "INNOCENT",
         "count": 2,
-        "text": "Mia, Hugo, Tia have at most 2 innocents."
+        "text": "At most 2 innocents among Mia, Hugo, and Tia."
       }
     },
     {
@@ -445,7 +445,7 @@
         },
         "target_status": "CRIMINAL",
         "count": 2,
-        "text": "Ray, Dan, Yui have at most 2 criminals."
+        "text": "At most 2 criminals among Ray, Dan, and Yui."
       }
     },
     {

@@ -410,7 +410,7 @@
         },
         "target_status": "INNOCENT",
         "count": 0,
-        "text": "Kai, Eva: even number of innocents."
+        "text": "Even number of innocents among Kai and Eva."
       }
     },
     {
@@ -512,7 +512,7 @@
         },
         "target_status": "CRIMINAL",
         "count": 0,
-        "text": "Next to Ian: at most 0 criminals."
+        "text": "Next to Ian: 0 criminals."
       }
     },
     {

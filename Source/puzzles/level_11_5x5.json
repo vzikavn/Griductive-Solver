@@ -270,7 +270,7 @@
         },
         "target_status": "CRIMINAL",
         "count": 0,
-        "text": "Ben, Cora, Ray have exactly 0 criminals."
+        "text": "0 criminals among Ben, Cora, and Ray."
       }
     },
     {
@@ -398,7 +398,7 @@
         },
         "target_status": "INNOCENT",
         "count": 3,
-        "text": "Yui, Jay, Dan have at least 3 innocents."
+        "text": "At least 3 innocents among Yui, Jay, and Dan."
       }
     },
     {
@@ -448,7 +448,7 @@
         },
         "target_status": "INNOCENT",
         "count": 3,
-        "text": "Ned, Ben, Jay have at least 3 innocents."
+        "text": "At least 3 innocents among Ned, Ben, and Jay."
       }
     },
     {
@@ -554,7 +554,7 @@
         },
         "target_status": "INNOCENT",
         "count": 2,
-        "text": "Yui, Kim have exactly 2 innocents."
+        "text": "2 innocents among Yui and Kim."
       }
     }
   ],

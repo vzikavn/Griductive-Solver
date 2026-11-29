@@ -88,7 +88,7 @@
         },
         "target_status": "INNOCENT",
         "count": 0,
-        "text": "Sam, Bob have at most 0 innocents."
+        "text": "0 innocents among Sam and Bob."
       }
     },
     {
@@ -158,7 +158,7 @@
         },
         "target_status": "CRIMINAL",
         "count": 1,
-        "text": "Sam, Zed have exactly 1 criminal."
+        "text": "1 criminal among Sam and Zed."
       }
     },
     {
@@ -190,7 +190,7 @@
         },
         "target_status": "CRIMINAL",
         "count": 2,
-        "text": "Quin, Yui, Hal have exactly 2 criminals."
+        "text": "2 criminals among Quin, Yui, and Hal."
       }
     },
     {
@@ -249,7 +249,7 @@
         },
         "target_status": "INNOCENT",
         "count": 3,
-        "text": "Gus, Zed, Dev have exactly 3 innocents."
+        "text": "3 innocents among Gus, Zed, and Dev."
       }
     },
     {
@@ -327,7 +327,7 @@
         },
         "target_status": "CRIMINAL",
         "count": 0,
-        "text": "Dan, Fay, Tia have exactly 0 criminals."
+        "text": "0 criminals among Dan, Fay, and Tia."
       }
     },
     {
@@ -456,7 +456,7 @@
         },
         "target_status": "INNOCENT",
         "count": 2,
-        "text": "Kai, Fay, Dev have exactly 2 innocents."
+        "text": "2 innocents among Kai, Fay, and Dev."
       }
     },
     {
@@ -506,7 +506,7 @@
         },
         "target_status": "CRIMINAL",
         "count": 0,
-        "text": "Cora, Eva have at most 0 criminals."
+        "text": "0 criminals among Cora and Eva."
       }
     },
     {

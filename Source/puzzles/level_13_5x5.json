@@ -58,7 +58,7 @@
         },
         "target_status": "INNOCENT",
         "count": 1,
-        "text": "Ben, Vic, Gia have exactly 1 innocent."
+        "text": "1 innocent among Ben, Vic, and Gia."
       }
     },
     {
@@ -86,7 +86,7 @@
         },
         "target_status": "INNOCENT",
         "count": 2,
-        "text": "Ivy, Ian have exactly 2 innocents."
+        "text": "2 innocents among Ivy and Ian."
       }
     },
     {
@@ -237,7 +237,7 @@
         },
         "target_status": "INNOCENT",
         "count": 1,
-        "text": "Tia, Dev, Ava: odd number of innocents."
+        "text": "Odd number of innocents among Tia, Dev, and Ava."
       }
     },
     {
@@ -343,7 +343,7 @@
         },
         "target_status": "CRIMINAL",
         "count": 0,
-        "text": "Ben, Mia have exactly 0 criminals."
+        "text": "0 criminals among Ben and Mia."
       }
     },
     {
@@ -375,7 +375,7 @@
         },
         "target_status": "CRIMINAL",
         "count": 0,
-        "text": "Ivy, Eva, Dev have exactly 0 criminals."
+        "text": "0 criminals among Ivy, Eva, and Dev."
       }
     },
     {
@@ -403,7 +403,7 @@
         },
         "target_status": "CRIMINAL",
         "count": 0,
-        "text": "Ava, Ray: even number of criminals."
+        "text": "Even number of criminals among Ava and Ray."
       }
     },
     {
