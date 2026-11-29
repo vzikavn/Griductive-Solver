@@ -9,9 +9,9 @@ configuration and writes one CSV row per (puzzle, configuration, repeat) with:
 Failures (timeouts, stuck puzzles, exceptions, unimplemented components) are kept as rows
 with a ``status`` value instead of being dropped, so the report can analyse them.
 
-Configurations (cartesian product, all enabled by default):
+Configurations (cartesian product, plain DPLL by default):
     cardinality_mode : combinatorial | sequential   (TV 3's CNFEncoder option)
-    use_pure_literal : False | True                 (TV 4's DPLLSolver option)
+    use_pure_literal : False by default             (pure-literal elimination not active in DPLLSolver)
 
 Every case runs in its own process so that a wall-clock timeout can be enforced without
 changing ``solver.py``. Run from the ``Source/`` directory:
@@ -42,6 +42,7 @@ import statistics
 import sys
 import time
 import traceback
+from contextlib import suppress
 from dataclasses import dataclass
 from multiprocessing import get_context
 from multiprocessing.connection import Connection
@@ -53,12 +54,12 @@ SRC_DIR = ROOT_DIR / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from agent import LogicAgent  # noqa: E402
-from encoder import CNFEncoder  # noqa: E402
-from engine import GameEngine  # noqa: E402
-from models import HiddenStatus, VerdictResponseType  # noqa: E402
-from puzzle_loader import PuzzleLoader  # noqa: E402
-from solver import DPLLSolver  # noqa: E402
+from agent import LogicAgent
+from encoder import CNFEncoder
+from engine import GameEngine
+from models import CellEntailment, HiddenStatus, PuzzleDefinition, VerdictResponseType
+from puzzle_loader import PuzzleLoader
+from solver import DPLLSolver
 
 CSV_COLUMNS: tuple[str, ...] = (
     "puzzle_id",
@@ -81,6 +82,7 @@ CSV_COLUMNS: tuple[str, ...] = (
     "backtracks",
     "solver_runtime_sec",
     "deduction_steps",
+    "reveal_waves",
     "engine_verifier_sat_calls",
     "uniqueness",
     "wall_time_sec",
@@ -105,6 +107,39 @@ class Config:
 # --------------------------------------------------------------------------------------
 # Single case (runs inside a child process)
 # --------------------------------------------------------------------------------------
+def _count_reveal_waves(
+    puzzle: PuzzleDefinition,
+    make_agent: Any,
+) -> int:
+    """Counts rounds in which every currently forced card is revealed simultaneously."""
+    engine = GameEngine(grid_size=puzzle.grid_size, verifier_agent=make_agent())
+    state = engine.load_puzzle(puzzle)
+    agent: LogicAgent = make_agent()
+    waves = 0
+    max_waves = puzzle.grid_size**2 + 1
+
+    for _ in range(max_waves):
+        if engine.is_solved:
+            break
+        agent.observe(state)
+        forced: list[tuple[tuple[int, int], HiddenStatus]] = []
+        for coord in state.get_unknown_coordinates():
+            entailment, _ = agent.classify_cell(coord)
+            if entailment == CellEntailment.CRIMINAL:
+                forced.append((coord, HiddenStatus.CRIMINAL))
+            elif entailment == CellEntailment.INNOCENT:
+                forced.append((coord, HiddenStatus.INNOCENT))
+        if not forced:
+            break
+        waves += 1
+        for coord, status in forced:
+            result = engine.submit_verdict(coord, status)
+            if result.response_type != VerdictResponseType.ACCEPTED:
+                return waves
+            state = result.public_state
+    return waves
+
+
 def _run_case(path_str: str, config: Config) -> dict[str, Any]:
     """Solves one puzzle with the no-guess loop and returns a result row (no timeout here)."""
     path = Path(path_str)
@@ -128,12 +163,19 @@ def _run_case(path_str: str, config: Config) -> dict[str, Any]:
     try:
         # Static size of the whole puzzle + uniqueness (separate agent, not mixed into metrics).
         all_clues = {cell.coord: cell.clue for cell in puzzle.cells}
+        initial_statuses = {
+            cell.coord: cell.hidden_status
+            for cell in puzzle.cells
+            if cell.coord in puzzle.initial_revealed
+        }
         full_kb = CNFEncoder(
             cardinality_mode=config.cardinality_mode  # type: ignore[arg-type]
-        ).encode_clue_set(puzzle.grid_size, all_clues)
+        ).encode_clue_set(puzzle.grid_size, all_clues, initial_statuses)
         row["full_kb_aux_vars"] = full_kb.stats.auxiliary_vars
         row["full_kb_clauses"] = full_kb.stats.num_clauses
-        row["uniqueness"], _ = make_agent().check_uniqueness(puzzle.grid_size, all_clues)
+        row["uniqueness"], _ = make_agent().check_uniqueness(
+            puzzle.grid_size, all_clues, initial_statuses
+        )
 
         # No-guess deduction loop (same order of calls as the GUI's Auto Solve).
         verifier = make_agent()
@@ -191,15 +233,19 @@ def _run_case(path_str: str, config: Config) -> dict[str, Any]:
             deduction_steps=len(agent.trace),
             engine_verifier_sat_calls=verifier.metrics.sat_calls,
         )
+        row["wall_time_sec"] = round(time.perf_counter() - started, 6)
+        # Count simultaneous reveal waves separately so timed metrics stay purely 1-by-1.
+        row["reveal_waves"] = _count_reveal_waves(puzzle, make_agent)
     except NotImplementedError as exc:
         row.update(status="NOT_IMPLEMENTED", error=f"{exc}")
+        row["wall_time_sec"] = round(time.perf_counter() - started, 6)
     except Exception as exc:  # noqa: BLE001 - every failure must end up in the CSV
         row.update(
             status="ERROR",
             error=f"{type(exc).__name__}: {exc}",
         )
         row["traceback"] = traceback.format_exc(limit=3)
-    row["wall_time_sec"] = round(time.perf_counter() - started, 6)
+        row["wall_time_sec"] = round(time.perf_counter() - started, 6)
     return row
 
 
@@ -253,15 +299,13 @@ def _identity_columns(path: Path, config: Config) -> dict[str, Any]:
         "cardinality_mode": config.cardinality_mode,
         "pure_literal": config.pure_literal,
     }
-    try:
+    with suppress(Exception):  # Keep the row even for unreadable puzzle files.
         puzzle = PuzzleLoader.load_from_json(path)
         cols.update(
             puzzle_id=puzzle.puzzle_id,
             grid_size=puzzle.grid_size,
             primary_vars=puzzle.grid_size**2,
         )
-    except Exception:  # noqa: BLE001 - keep the row even for unreadable puzzle files
-        pass
     return cols
 
 
@@ -297,11 +341,12 @@ def write_csv(rows: list[dict[str, Any]], out_path: Path) -> None:
 
 
 def print_summary(rows: list[dict[str, Any]]) -> None:
-    """Prints a compact per-configuration summary (counts of each status + median runtime)."""
+    """Prints per-configuration metric tables (encoding, search, steps/waves, median times)."""
     groups: dict[str, list[dict[str, Any]]] = {}
     for row in rows:
         label = f"{row['cardinality_mode']}/{'pure' if row['pure_literal'] else 'plain'}"
         groups.setdefault(label, []).append(row)
+
     print("\n== Summary ==")
     for label, items in sorted(groups.items()):
         statuses: dict[str, int] = {}
@@ -309,7 +354,48 @@ def print_summary(rows: list[dict[str, Any]]) -> None:
             statuses[item["status"]] = statuses.get(item["status"], 0) + 1
         ok_times = [float(i["wall_time_sec"]) for i in items if i["status"] == "OK"]
         median = f"{statistics.median(ok_times):.3f}s" if ok_times else "n/a"
-        print(f"{label:<22} cases={len(items):<3} {statuses}  median_wall(OK)={median}")
+        print(f"\n[{label}] runs={len(items)} {statuses} median_wall(OK)={median}")
+
+        # Group repeats by puzzle in execution order
+        by_puzzle: dict[str, list[dict[str, Any]]] = {}
+        for item in items:
+            key = str(item.get("file", item.get("puzzle_id", "?")))
+            by_puzzle.setdefault(key, []).append(item)
+
+        header = (
+            f"{'Puzzle':<14} {'Sz':<3} {'St':<7} {'Uniq':<6} "
+            f"{'V':>3} {'AuxPk':>5} {'ClPk':>6} {'FAux':>4} {'FCl':>6} "
+            f"{'Stp':>3} {'Wv':>2} {'SAT':>4} {'Dec':>4} {'Prop':>6} {'Back':>4} "
+            f"{'Solv(ms)':>9} {'Tot(ms)':>9}"
+        )
+        print(header)
+        print("-" * len(header))
+
+        for p_rows in by_puzzle.values():
+            ref = next((r for r in p_rows if r.get("status") == "OK"), p_rows[0])
+            solv_vals = [
+                float(r["solver_runtime_sec"]) * 1000.0
+                for r in p_rows
+                if r.get("solver_runtime_sec", "") != ""
+            ]
+            wall_vals = [
+                float(r["wall_time_sec"]) * 1000.0
+                for r in p_rows
+                if r.get("wall_time_sec", "") != ""
+            ]
+            solv_ms = f"{statistics.median(solv_vals):.2f}" if solv_vals else "-"
+            tot_ms = f"{statistics.median(wall_vals):.2f}" if wall_vals else "-"
+            sz = f"{ref['grid_size']}x{ref['grid_size']}" if ref.get("grid_size") else "-"
+            print(
+                f"{ref.get('puzzle_id', '?')!s:<14} {sz:<3} {ref.get('status', '?')!s:<7} "
+                f"{ref.get('uniqueness', '-')!s:<6} "
+                f"{ref.get('primary_vars', '-')!s:>3} {ref.get('aux_vars_peak', '-')!s:>5} "
+                f"{ref.get('clauses_peak', '-')!s:>6} {ref.get('full_kb_aux_vars', '-')!s:>4} "
+                f"{ref.get('full_kb_clauses', '-')!s:>6} {ref.get('deduction_steps', '-')!s:>3} "
+                f"{ref.get('reveal_waves', '-')!s:>2} {ref.get('sat_calls', '-')!s:>4} "
+                f"{ref.get('decisions', '-')!s:>4} {ref.get('propagations', '-')!s:>6} "
+                f"{ref.get('backtracks', '-')!s:>4} {solv_ms:>9} {tot_ms:>9}"
+            )
 
 
 def parse_args() -> argparse.Namespace:
@@ -324,10 +410,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--sizes", type=int, nargs="*", default=None, help="Only these grid sizes.")
     parser.add_argument("--modes", nargs="*", choices=MODES, default=list(MODES))
     parser.add_argument(
-        "--pure-literal", nargs="*", choices=("off", "on"), default=["off", "on"],
-        help="DPLL pure-literal elimination settings to compare.",
+        "--pure-literal", nargs="*", choices=("off", "on"), default=["off"],
+        help="DPLL pure-literal elimination settings to compare (default: off).",
     )
-    parser.add_argument("--timeout", type=float, default=60.0, help="Seconds per case.")
+    parser.add_argument("--timeout", type=float, default=120.0, help="Seconds per case (default: 120).")
     parser.add_argument("--repeats", type=int, default=1, help="Runs per case (runtime noise).")
     parser.add_argument(
         "--out", type=Path, default=ROOT_DIR / "results" / "experiments.csv",
