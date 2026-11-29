@@ -699,17 +699,25 @@ class GriductiveGUI:
             return f"Level {parts[1]} ({parts[2]})"
         return stem.replace("_", " ").title()
 
+    def _get_level_modal_rect(self) -> pygame.Rect:
+        """Returns the centered rectangle for the puzzle selection modal."""
+        modal_w, modal_h = 620, 556
+        return pygame.Rect(
+            (self._win_w - modal_w) // 2,
+            (self._win_h - modal_h) // 2,
+            modal_w,
+            modal_h,
+        )
+
     def _build_level_buttons(self) -> None:
         """Dynamically generates buttons based on discovered JSON puzzle files."""
         self._level_buttons.clear()
-        modal_w, modal_h = 620, 510
-        modal_x = (self._win_w - modal_w) // 2
-        modal_y = (self._win_h - modal_h) // 2
-        start_x = modal_x + 38
-        start_y = modal_y + 104
+        modal_rect = self._get_level_modal_rect()
+        start_x = modal_rect.x + 38
+        start_y = modal_rect.y + 98
 
-        btn_w, btn_h = 172, 42
-        gap = 14
+        btn_w, btn_h = 172, 40
+        gap = 12
 
         def make_callback(path: Path | None, size: int = 4) -> Callable[[], None]:
             def callback() -> None:
@@ -775,7 +783,9 @@ class GriductiveGUI:
                     )
                 )
 
-        close_rect = pygame.Rect(modal_x + modal_w // 2 - 70, modal_y + modal_h - 52, 140, 34)
+        close_rect = pygame.Rect(
+            modal_rect.centerx - 70, modal_rect.bottom - 56, 140, 36
+        )
         self._level_buttons.append(
             UIButton(
                 label="Close (ESC)",
@@ -1803,10 +1813,7 @@ class GriductiveGUI:
         overlay.fill((14, 10, 22, 210))
         self._screen.blit(overlay, (0, 0))
 
-        modal_w, modal_h = 620, 510
-        modal_rect = pygame.Rect(
-            (self._win_w - modal_w) // 2, (self._win_h - modal_h) // 2, modal_w, modal_h
-        )
+        modal_rect = self._get_level_modal_rect()
         pygame.draw.rect(self._screen, PALETTE.pill_bg, modal_rect, border_radius=16)
         pygame.draw.rect(self._screen, PALETTE.coral_pink, modal_rect, width=2, border_radius=16)
 
