@@ -5,7 +5,7 @@
   "initial_revealed": [
     [
       2,
-      4
+      0
     ]
   ],
   "cells": [
@@ -16,17 +16,16 @@
       ],
       "name": "Dev",
       "profession": "Poet",
-      "hidden_status": "CRIMINAL",
+      "hidden_status": "INNOCENT",
       "clue": {
-        "type": "AT_LEAST",
+        "type": "PARITY",
         "region": {
           "type": "ROW",
-          "index": 0,
-          "exclude_self": true
+          "index": 0
         },
         "target_status": "INNOCENT",
-        "count": 3,
-        "text": "Rest of row 1 has at least 3 innocents."
+        "count": 1,
+        "text": "Row 1: odd number of innocents."
       }
     },
     {
@@ -38,27 +37,22 @@
       "profession": "Dancer",
       "hidden_status": "INNOCENT",
       "clue": {
-        "type": "EXACTLY",
+        "type": "SAME",
         "region": {
           "type": "EXPLICIT_LIST",
           "explicit_coords": [
             [
               0,
-              1
+              0
             ],
             [
-              0,
-              2
-            ],
-            [
-              4,
-              1
+              1,
+              3
             ]
           ]
         },
-        "target_status": "INNOCENT",
-        "count": 1,
-        "text": "1 innocent among Gus, Hugo, and Finn."
+        "target_status": "CRIMINAL",
+        "text": "Dev and Ray are the same kind."
       }
     },
     {
@@ -68,25 +62,15 @@
       ],
       "name": "Hugo",
       "profession": "Sailor",
-      "hidden_status": "CRIMINAL",
+      "hidden_status": "INNOCENT",
       "clue": {
         "type": "EXACTLY",
         "region": {
-          "type": "EXPLICIT_LIST",
-          "explicit_coords": [
-            [
-              1,
-              2
-            ],
-            [
-              3,
-              1
-            ]
-          ]
+          "type": "BOUNDARY"
         },
         "target_status": "INNOCENT",
-        "count": 2,
-        "text": "2 innocents among Sam and Ian."
+        "count": 14,
+        "text": "Border has exactly 14 innocents."
       }
     },
     {
@@ -100,12 +84,25 @@
       "clue": {
         "type": "EXACTLY",
         "region": {
-          "type": "ROW",
-          "index": 0
+          "type": "EXPLICIT_LIST",
+          "explicit_coords": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ]
         },
         "target_status": "CRIMINAL",
         "count": 2,
-        "text": "Row 1 has exactly 2 criminals."
+        "text": "Tia, Fay, Yui have exactly 2 criminals."
       }
     },
     {
@@ -117,17 +114,18 @@
       "profession": "Priest",
       "hidden_status": "INNOCENT",
       "clue": {
-        "type": "EXACTLY",
+        "type": "FACT",
         "region": {
-          "type": "NEIGHBORS",
-          "center": [
-            1,
-            2
+          "type": "EXPLICIT_LIST",
+          "explicit_coords": [
+            [
+              1,
+              0
+            ]
           ]
         },
-        "target_status": "CRIMINAL",
-        "count": 3,
-        "text": "Next to Sam: exactly 3 criminals."
+        "target_status": "INNOCENT",
+        "text": "Ben is innocent."
       }
     },
     {
@@ -137,16 +135,25 @@
       ],
       "name": "Ben",
       "profession": "Plumber",
-      "hidden_status": "CRIMINAL",
+      "hidden_status": "INNOCENT",
       "clue": {
-        "type": "AT_MOST",
+        "type": "EXACTLY",
         "region": {
-          "type": "ROW",
-          "index": 4
+          "type": "EXPLICIT_LIST",
+          "explicit_coords": [
+            [
+              0,
+              4
+            ],
+            [
+              2,
+              0
+            ]
+          ]
         },
         "target_status": "CRIMINAL",
-        "count": 2,
-        "text": "Row 5 has at most 2 criminals."
+        "count": 0,
+        "text": "Quin, Kai have exactly 0 criminals."
       }
     },
     {
@@ -156,19 +163,17 @@
       ],
       "name": "Jay",
       "profession": "Judge",
-      "hidden_status": "CRIMINAL",
+      "hidden_status": "INNOCENT",
       "clue": {
         "type": "AT_MOST",
         "region": {
-          "type": "NEIGHBORS",
-          "center": [
-            4,
-            2
-          ]
+          "type": "ROW",
+          "index": 1,
+          "exclude_self": true
         },
-        "target_status": "INNOCENT",
-        "count": 4,
-        "text": "Next to Leo: at most 4 innocents."
+        "target_status": "CRIMINAL",
+        "count": 1,
+        "text": "Rest of row 2 has at most 1 criminal."
       }
     },
     {
@@ -180,14 +185,13 @@
       "profession": "Waiter",
       "hidden_status": "INNOCENT",
       "clue": {
-        "type": "AT_MOST",
+        "type": "EXACTLY",
         "region": {
-          "type": "COLUMN",
-          "index": 4
+          "type": "CORNERS"
         },
-        "target_status": "CRIMINAL",
-        "count": 2,
-        "text": "Column E has at most 2 criminals."
+        "target_status": "INNOCENT",
+        "count": 4,
+        "text": "Corners have exactly 4 innocents."
       }
     },
     {
@@ -199,13 +203,17 @@
       "profession": "Artist",
       "hidden_status": "INNOCENT",
       "clue": {
-        "type": "PARITY",
+        "type": "AT_MOST",
         "region": {
-          "type": "CORNERS"
+          "type": "NEIGHBORS",
+          "center": [
+            4,
+            3
+          ]
         },
-        "target_status": "INNOCENT",
-        "count": 0,
-        "text": "Corners: even number of innocents."
+        "target_status": "CRIMINAL",
+        "count": 3,
+        "text": "Next to Wes: at most 3 criminals."
       }
     },
     {
@@ -217,27 +225,14 @@
       "profession": "Actor",
       "hidden_status": "INNOCENT",
       "clue": {
-        "type": "PARITY",
+        "type": "EXACTLY",
         "region": {
-          "type": "EXPLICIT_LIST",
-          "explicit_coords": [
-            [
-              2,
-              3
-            ],
-            [
-              3,
-              2
-            ],
-            [
-              4,
-              0
-            ]
-          ]
+          "type": "ROW",
+          "index": 1
         },
-        "target_status": "INNOCENT",
-        "count": 1,
-        "text": "Odd number of innocents among Fay, Xan, and Dan."
+        "target_status": "CRIMINAL",
+        "count": 0,
+        "text": "Row 2 has exactly 0 criminals."
       }
     },
     {
@@ -251,12 +246,21 @@
       "clue": {
         "type": "EXACTLY",
         "region": {
-          "type": "ROW",
-          "index": 1
+          "type": "EXPLICIT_LIST",
+          "explicit_coords": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ]
+          ]
         },
         "target_status": "INNOCENT",
-        "count": 3,
-        "text": "Row 2 has exactly 3 innocents."
+        "count": 2,
+        "text": "Ray, Tia have exactly 2 innocents."
       }
     },
     {
@@ -266,16 +270,15 @@
       ],
       "name": "Pam",
       "profession": "Pilot",
-      "hidden_status": "CRIMINAL",
+      "hidden_status": "INNOCENT",
       "clue": {
         "type": "EXACTLY",
         "region": {
-          "type": "COLUMN",
-          "index": 2
+          "type": "CORNERS"
         },
-        "target_status": "CRIMINAL",
-        "count": 1,
-        "text": "Column C has exactly 1 criminal."
+        "target_status": "INNOCENT",
+        "count": 4,
+        "text": "Corners have exactly 4 innocents."
       }
     },
     {
@@ -285,19 +288,25 @@
       ],
       "name": "Uma",
       "profession": "Mayor",
-      "hidden_status": "INNOCENT",
+      "hidden_status": "CRIMINAL",
       "clue": {
         "type": "EXACTLY",
         "region": {
-          "type": "NEIGHBORS",
-          "center": [
-            0,
-            1
+          "type": "EXPLICIT_LIST",
+          "explicit_coords": [
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              1
+            ]
           ]
         },
-        "target_status": "CRIMINAL",
-        "count": 4,
-        "text": "Next to Gus: exactly 4 criminals."
+        "target_status": "INNOCENT",
+        "count": 2,
+        "text": "Jay, Ian have exactly 2 innocents."
       }
     },
     {
@@ -307,15 +316,16 @@
       ],
       "name": "Fay",
       "profession": "Doctor",
-      "hidden_status": "INNOCENT",
+      "hidden_status": "CRIMINAL",
       "clue": {
-        "type": "EXACTLY",
+        "type": "PARITY",
         "region": {
-          "type": "BOUNDARY"
+          "type": "COLUMN",
+          "index": 0
         },
         "target_status": "CRIMINAL",
-        "count": 6,
-        "text": "Border has exactly 6 criminals."
+        "count": 0,
+        "text": "Column A: even number of criminals."
       }
     },
     {
@@ -325,6 +335,28 @@
       ],
       "name": "Yui",
       "profession": "Guard",
+      "hidden_status": "CRIMINAL",
+      "clue": {
+        "type": "AT_MOST",
+        "region": {
+          "type": "NEIGHBORS",
+          "center": [
+            1,
+            2
+          ]
+        },
+        "target_status": "INNOCENT",
+        "count": 6,
+        "text": "Next to Sam: at most 6 innocents."
+      }
+    },
+    {
+      "coord": [
+        3,
+        0
+      ],
+      "name": "Mia",
+      "profession": "Mason",
       "hidden_status": "INNOCENT",
       "clue": {
         "type": "EXACTLY",
@@ -336,46 +368,18 @@
               1
             ],
             [
-              2,
-              2
-            ]
-          ]
-        },
-        "target_status": "CRIMINAL",
-        "count": 0,
-        "text": "0 criminals among Gus and Uma."
-      }
-    },
-    {
-      "coord": [
-        3,
-        0
-      ],
-      "name": "Mia",
-      "profession": "Mason",
-      "hidden_status": "CRIMINAL",
-      "clue": {
-        "type": "EXACTLY",
-        "region": {
-          "type": "EXPLICIT_LIST",
-          "explicit_coords": [
-            [
               1,
-              2
-            ],
-            [
-              2,
               0
             ],
             [
-              3,
+              2,
               2
             ]
           ]
         },
         "target_status": "CRIMINAL",
-        "count": 0,
-        "text": "0 criminals among Sam, Kai, and Xan."
+        "count": 1,
+        "text": "Gus, Ben, Uma have exactly 1 criminal."
       }
     },
     {
@@ -387,23 +391,14 @@
       "profession": "Tutor",
       "hidden_status": "INNOCENT",
       "clue": {
-        "type": "PARITY",
+        "type": "EXACTLY",
         "region": {
-          "type": "EXPLICIT_LIST",
-          "explicit_coords": [
-            [
-              4,
-              0
-            ],
-            [
-              4,
-              3
-            ]
-          ]
+          "type": "ROW",
+          "index": 3
         },
         "target_status": "CRIMINAL",
-        "count": 0,
-        "text": "Even number of criminals among Dan and Wes."
+        "count": 1,
+        "text": "Row 4 has exactly 1 criminal."
       }
     },
     {
@@ -415,22 +410,15 @@
       "profession": "Janitor",
       "hidden_status": "INNOCENT",
       "clue": {
-        "type": "DIFFERENT",
+        "type": "AT_LEAST",
         "region": {
-          "type": "EXPLICIT_LIST",
-          "explicit_coords": [
-            [
-              4,
-              3
-            ],
-            [
-              4,
-              4
-            ]
-          ]
+          "type": "COLUMN",
+          "index": 2,
+          "exclude_self": true
         },
-        "target_status": "CRIMINAL",
-        "text": "Wes and Eli are different kinds."
+        "target_status": "INNOCENT",
+        "count": 1,
+        "text": "Rest of column C has at least 1 innocent."
       }
     },
     {
@@ -442,15 +430,14 @@
       "profession": "Lawyer",
       "hidden_status": "CRIMINAL",
       "clue": {
-        "type": "EXACTLY",
+        "type": "AT_MOST",
         "region": {
-          "type": "ROW",
-          "index": 3,
-          "exclude_self": true
+          "type": "COLUMN",
+          "index": 0
         },
-        "target_status": "INNOCENT",
-        "count": 3,
-        "text": "Rest of row 4 has exactly 3 innocents."
+        "target_status": "CRIMINAL",
+        "count": 1,
+        "text": "Column A has at most 1 criminal."
       }
     },
     {
@@ -462,14 +449,17 @@
       "profession": "Clerk",
       "hidden_status": "INNOCENT",
       "clue": {
-        "type": "AT_LEAST",
+        "type": "EXACTLY",
         "region": {
-          "type": "ROW",
-          "index": 3
+          "type": "NEIGHBORS",
+          "center": [
+            4,
+            4
+          ]
         },
         "target_status": "CRIMINAL",
-        "count": 2,
-        "text": "Row 4 has at least 2 criminals."
+        "count": 1,
+        "text": "Next to Eli: exactly 1 criminal."
       }
     },
     {
@@ -481,14 +471,14 @@
       "profession": "Chef",
       "hidden_status": "INNOCENT",
       "clue": {
-        "type": "AT_LEAST",
+        "type": "EXACTLY",
         "region": {
-          "type": "COLUMN",
+          "type": "ROW",
           "index": 0
         },
         "target_status": "CRIMINAL",
-        "count": 3,
-        "text": "Column A has at least 3 criminals."
+        "count": 0,
+        "text": "Row 1 has exactly 0 criminals."
       }
     },
     {
@@ -498,19 +488,24 @@
       ],
       "name": "Finn",
       "profession": "Baker",
-      "hidden_status": "CRIMINAL",
+      "hidden_status": "INNOCENT",
       "clue": {
-        "type": "PARITY",
+        "type": "DIFFERENT",
         "region": {
-          "type": "NEIGHBORS",
-          "center": [
-            0,
-            2
+          "type": "EXPLICIT_LIST",
+          "explicit_coords": [
+            [
+              0,
+              4
+            ],
+            [
+              2,
+              3
+            ]
           ]
         },
-        "target_status": "INNOCENT",
-        "count": 0,
-        "text": "Next to Hugo: even number of innocents."
+        "target_status": "CRIMINAL",
+        "text": "Quin and Fay are different kinds."
       }
     },
     {
@@ -520,19 +515,15 @@
       ],
       "name": "Leo",
       "profession": "Singer",
-      "hidden_status": "INNOCENT",
+      "hidden_status": "CRIMINAL",
       "clue": {
-        "type": "AT_MOST",
+        "type": "PARITY",
         "region": {
-          "type": "NEIGHBORS",
-          "center": [
-            2,
-            1
-          ]
+          "type": "CORNERS"
         },
-        "target_status": "INNOCENT",
-        "count": 6,
-        "text": "Next to Pam: at most 6 innocents."
+        "target_status": "CRIMINAL",
+        "count": 0,
+        "text": "Corners: even number of criminals."
       }
     },
     {
@@ -544,14 +535,17 @@
       "profession": "Nurse",
       "hidden_status": "INNOCENT",
       "clue": {
-        "type": "PARITY",
+        "type": "EXACTLY",
         "region": {
-          "type": "ROW",
-          "index": 2
+          "type": "NEIGHBORS",
+          "center": [
+            3,
+            0
+          ]
         },
-        "target_status": "INNOCENT",
+        "target_status": "CRIMINAL",
         "count": 0,
-        "text": "Row 3: even number of innocents."
+        "text": "Next to Mia: exactly 0 criminals."
       }
     },
     {
@@ -561,24 +555,25 @@
       ],
       "name": "Eli",
       "profession": "Banker",
-      "hidden_status": "CRIMINAL",
+      "hidden_status": "INNOCENT",
       "clue": {
-        "type": "SAME",
+        "type": "EXACTLY",
         "region": {
           "type": "EXPLICIT_LIST",
           "explicit_coords": [
             [
-              0,
-              4
+              1,
+              2
             ],
             [
-              4,
-              0
+              3,
+              3
             ]
           ]
         },
-        "target_status": "CRIMINAL",
-        "text": "Quin and Dan are the same kind."
+        "target_status": "INNOCENT",
+        "count": 1,
+        "text": "Sam, Ola have exactly 1 innocent."
       }
     }
   ],
